@@ -1,27 +1,27 @@
 ---
-import LayoutApp from '@layouts/LayoutApp.astro'
-import { getProject, getTeam } from '@data/pocketbase'
+import LayoutApp from "@layouts/LayoutApp.astro";
+import { getProject, getTeam } from "@data/pocketbase";
 
-import SingleProject from '@components/app/projects/SingleProject.astro'
+import SingleProject from "@components/app/projects/SingleProject.astro";
 
-const { project_id = '' } = Astro.params
+const { project_id = "" } = Astro.params;
 
-let project
+let project;
 try {
-  project = await getProject(Astro.locals.pb, project_id)
-  if (project.team) {
-    const team = await getTeam(Astro.locals.pb, project.team)
-    if (team.status === 'freezed') {
-      return Astro.redirect(`/app/team/${team.id}`)
-    }
-  }
+	project = await getProject(Astro.locals.pb, project_id);
+	if (project.team) {
+		const team = await getTeam(Astro.locals.pb, project.team);
+		if (team.status === "frozen") {
+			return Astro.redirect(`/app/team/${team.id}`);
+		}
+	}
 } catch (e) {
-  return Astro.redirect('/app/dashboard')
+	return Astro.redirect("/app/dashboard");
 }
 
-Astro.response.headers.set('Cache-Control', 'max-age=10')
+Astro.response.headers.set("Cache-Control", "max-age=10");
 ---
 
 <LayoutApp title={project.name}>
-  <SingleProject project={project} />
+	<SingleProject project={project} />
 </LayoutApp>

@@ -78,7 +78,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     await updateTeam(locals.pb, team_id, {
       id: team_id,
-      status: TeamsStatusOptions.freezed,
+      status: TeamsStatusOptions.frozen,
     })
 
     await addActivity({

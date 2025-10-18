@@ -151,7 +151,7 @@ export type TasksRecord = {
 export enum TeamsStatusOptions {
 	"inactive" = "inactive",
 	"active" = "active",
-	"freezed" = "freezed",
+	"frozen" = "frozen",
 }
 export type TeamsRecord = {
 	created?: IsoDateString
